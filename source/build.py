@@ -5,7 +5,11 @@ dist=root/'docs'
 portfolio='https://flyingq-inc.github.io/SIP_Project/'
 site_trac='https://flyingq-inc.github.io/SiteTrac/'
 ghost=portfolio+'skythread/index.html'
-tabs=[('index.html','Home'),('sitetrac.html','SiteTrac'),('ghost-route.html','Ghost Route'),('about.html','About')]
+sitetrac_beta_web='https://play.google.com/apps/testing/com.flyingq.sitetrac.app'
+sitetrac_beta_play='https://play.google.com/store/apps/details?id=com.flyingq.sitetrac.app'
+ghost_beta_web='https://play.google.com/apps/testing/com.flyingq.ghostroute'
+ghost_beta_play='https://play.google.com/store/apps/details?id=com.flyingq.ghostroute'
+tabs=[('index.html','Home'),('sitetrac.html','SiteTrac'),('ghost-route.html','Ghost Route'),('index.html#closed-beta','Closed Beta'),('about.html','About')]
 def external(url,label,klass=''):
     return f'<a class="{klass}" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{escape(label)} (opens in a new tab)">{label}</a>'
 def brand():
@@ -45,11 +49,19 @@ write('index.html','Flying Q Forge | Field software and sci-fi strategy','Flying
 <h1>Flying Q <span class="accent">Forge</span></h1><p class="tagline">From job sites to game worlds.</p>
 <p class="lead"><strong>SiteTrac</strong> keeps travel bookings, receipts, and costs together by job. Compare expenses against a card statement and export a report when the work is done.</p>
 <p class="lead"><strong>Ghost Route</strong> is a strategy game about a district cut off after a storm. Bridge floating islands, claim compute nodes for bandwidth, and defend the links that bring it back online.</p>
-<div class="actions"><a class="btn" href="#apps">Explore the apps</a></div></div>
+<div class="actions"><a class="btn" href="#apps">Explore the apps</a><a class="btn secondary" href="#closed-beta">Join Closed Beta</a></div></div>
 <figure class="hero-art"><img src="assets/mark.svg" width="1512" height="551" alt="Winged Q cattle mark with a rounded tail"></figure>
 </div></section>
 <section class="section wrap" id="apps" aria-labelledby="current"><div class="section-head"><div><p class="kicker">On the workbench</p><h2 id="current">Current projects.</h2></div><p class="lead">I’m Caleb Quisenberry. I lead telecom infrastructure projects and build software on the side. SiteTrac grew out of my field work, and Ghost Route draws on what I’ve learned about keeping networks running.</p></div>
 <div class="project-grid">{card('SiteTrac')}{card('Ghost Route')}</div></section>
+<section class="section accent-section" id="closed-beta" aria-labelledby="closed-beta-title"><div class="wrap">
+<div class="section-head"><div><p class="kicker">Google Play testing</p><h2 id="closed-beta-title">Closed Beta.</h2></div><p class="lead">Both apps are in invite-only Android closed testing on Google Play. Sign in with your invited Google account to opt in on the web, then install or update on Android. Need an invite? Email <a href="mailto:q@flyingqforge.com">q@flyingqforge.com</a> with your Google Play email.</p></div>
+<div class="split">
+<article class="panel"><p class="chip">Android · Closed Beta</p><h3 class="subhead">SiteTrac</h3><p class="body-copy">Test field job tracking, receipt capture, card statement matching, and expense report exports on Android.</p>
+<div class="actions">{external(sitetrac_beta_web,'Join SiteTrac Beta (Web)','btn')}{external(sitetrac_beta_play,'Open on Google Play','btn secondary')}</div></article>
+<article class="panel"><p class="chip">Android · Closed Beta</p><h3 class="subhead">Ghost Route</h3><p class="body-copy">Test the 3D isometric Android build with campaign missions, touch bridge placement, and live 1v1 PvP.</p>
+<div class="actions">{external(ghost_beta_web,'Join Ghost Route Beta (Web)','btn')}{external(ghost_beta_play,'Open on Google Play','btn secondary')}</div></article>
+</div></div></section>
 ''')
 # Keep bookmarks and links to the former Projects page working.
 (dist/'projects.html').write_text("""<!doctype html>
@@ -57,16 +69,17 @@ write('index.html','Flying Q Forge | Field software and sci-fi strategy','Flying
 <meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./#apps">
 <title>Apps have moved | Flying Q Forge</title><link rel="stylesheet" href="assets/styles.css"></head>
 <body><main class="wrap section"><h1>Find the apps on Home.</h1><a class="btn" href="./#apps">Go to the apps</a></main></body></html>""",encoding='utf-8')
-def app_actions(url, primary):
-    return f'<div class="actions">{external(url,primary,"btn")}<a class="btn secondary" href="index.html#apps">All apps</a></div>'
-write('sitetrac.html','SiteTrac | Flying Q Forge','An Android app for tracking field project travel, receipts, and job expenses.',heading('Field software','SiteTrac.','Track travel, receipts, and expenses by job, from the first booking to the final expense report.',app_actions(site_trac,'Open SiteTrac'))+f'''
+def app_actions(url, primary, beta_url=''):
+    beta = external(beta_url, 'Join Android Closed Beta', 'btn secondary') if beta_url else ''
+    return f'<div class="actions">{external(url,primary,"btn")}{beta}<a class="btn secondary" href="index.html#apps">All apps</a></div>'
+write('sitetrac.html','SiteTrac | Flying Q Forge','An Android app for tracking field project travel, receipts, and job expenses.',heading('Field software','SiteTrac.','Track travel, receipts, and expenses by job, from the first booking to the final expense report.',app_actions(site_trac,'Open SiteTrac',sitetrac_beta_web))+f'''
 <section class="section wrap" aria-labelledby="workflow"><div class="split">
 <article class="panel"><p class="kicker">Why I built it</p><h2 class="subhead" id="workflow">Close out a job without hunting for receipts.</h2><p class="body-copy">On field projects, the itinerary changes, credits roll in later, and receipts end up in different places. I built SiteTrac to keep those records with the site or job they belong to.</p></article>
 <article class="panel"><p class="kicker">How it works</p><h2 class="subhead">From booking to closeout.</h2><ul class="rule-list">
 <li><strong>Set up a job</strong>Group travel bookings, notes, receipts, and expenses by site name or job code.</li>
 <li><strong>Check what you actually paid</strong>Track booking changes and credits, then compare recorded expenses against a card statement CSV.</li>
 <li><strong>Send in the report</strong>Export an Excel expense report or a PDF packet with receipts attached.</li></ul></article></div></section>''')
-write('ghost-route.html','Ghost Route | Flying Q Forge','Play the current Ghost Route browser build, a real-time strategy game about building and defending a network.',heading('Sci-fi strategy','Ghost Route.','Build bridges across floating islands, claim compute nodes for bandwidth, and keep your routes alive under fog of war.',app_actions(ghost,'Play current browser build'))+f'''
+write('ghost-route.html','Ghost Route | Flying Q Forge','Play the current Ghost Route browser build, a real-time strategy game about building and defending a network.',heading('Sci-fi strategy','Ghost Route.','Build bridges across floating islands, claim compute nodes for bandwidth, and keep your routes alive under fog of war.',app_actions(ghost,'Play current browser build',ghost_beta_web))+f'''
 <section class="section wrap" aria-labelledby="uplink"><div class="split">
 <article class="panel"><p class="kicker">The Last Uplink</p><h2 class="subhead" id="uplink">One wireless link left.</h2><p class="body-copy">A storm cuts the district’s fiber. The last wireless link gets diverted to an AI data center, leaving the community cut off. Your job is to build a route back online.</p>
 <ul class="rule-list"><li><strong>Build the route</strong>Rotate bridge pieces to cross gaps and link islands.</li><li><strong>Power the network</strong>Claim compute nodes for bandwidth and protect the routes that keep your defenses online.</li><li><strong>Win the mission</strong>Reach and disable the rival security core before your own connection goes down.</li></ul></article>
