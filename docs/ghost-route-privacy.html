@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ghost Route — Privacy Policy</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #07171b; color: #e8eff1; max-width: 740px; margin: 0 auto; padding: 32px 20px; line-height: 1.6; }
+    h1, h2 { color: #75f3d4; }
+    a { color: #efd19a; }
+    .meta { color: #8fabbc; font-size: 0.92rem; margin-bottom: 24px; }
+    section { background: #0d2429; border: 1px solid #2a5159; border-radius: 6px; padding: 18px 20px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Ghost Route — Privacy Policy</h1>
+  <p class="meta">Effective Date: December 3, 2026 &middot; Publisher: FlyingQ Inc. (<code>com.flyingq.ghostroute</code>)</p>
+
+  <section>
+    <h2>Overview</h2>
+    <p>Ghost Route is a tactical 1v1 strategy game published by FlyingQ Inc. We do not sell personal data, run third-party advertising networks, or include behavioral analytics or ad-tracking SDKs.</p>
+  </section>
+
+  <section>
+    <h2>Data Stored Locally on Your Device</h2>
+    <ul>
+      <li><strong>Campaign &amp; Rating Profile:</strong> Story campaign mission unlocks, best clear times, chosen in-game callsign, skill rating (MMR), win/loss/draw record, and an anonymous session token so your rating persists across launches.</li>
+      <li><strong>Mid-Match Autosave:</strong> Temporary match state so you can resume after backgrounding (cleared automatically when a match ends).</li>
+      <li><strong>Audio Settings &amp; Bounded Gameplay Logs:</strong> Local audio preferences and automatically pruned local diagnostic logs stored strictly on your device.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Online 1v1 PvP &amp; Cloud Matchmaking (Supabase)</h2>
+    <p>To support fair 1v1 PvP matchmaking and cloud skill ratings, Ghost Route connects over encrypted HTTPS/TLS and WSS (WebSockets) to our dedicated Supabase backend:</p>
+    <ul>
+      <li><strong>Anonymous Account Identifier:</strong> A randomly generated anonymous user ID (UUID) is created automatically without requiring an email address, name, phone number, location, contacts, or advertising ID.</li>
+      <li><strong>Gameplay &amp; Rating Data:</strong> Chosen in-game callsign, Elo skill rating (MMR), win/loss/draw record, highest campaign mission unlocked, preferred island count, and in-match build commands (bridge/tower placements and match outcome hashes) solely to pair opponents, synchronize 1v1 matches, and prevent rating tampering.</li>
+      <li><strong>Third-Party Infrastructure:</strong> Matchmaking, cloud profiles, and realtime match relay are hosted on Supabase (Postgres &amp; Realtime). No data is shared with advertisers or data brokers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>Local Data:</strong> Delete all local device data anytime via Android <em>Settings &rarr; Apps &rarr; Ghost Route &rarr; Storage &rarr; Clear storage</em>, or by uninstalling the app.</li>
+      <li><strong>Cloud Profile Deletion:</strong> Matchmaking queue entries expire automatically within 25 seconds. To request deletion of your anonymous cloud rating profile, contact FlyingQ Inc. at <a href="mailto:support@flyingqforge.com">support@flyingqforge.com</a> (or <a href="mailto:cq.cascabel@gmail.com">cq.cascabel@gmail.com</a>) with your in-game callsign.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Publisher: FlyingQ Inc. &middot; Website: <a href="https://flyingqforge.com/">flyingqforge.com</a> &middot; Email: <a href="mailto:cq.cascabel@gmail.com">cq.cascabel@gmail.com</a></p>
+  </section>
+</body>
+</html>
