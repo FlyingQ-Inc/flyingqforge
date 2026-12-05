@@ -44,13 +44,13 @@ def card(which):
 def write(name,title,description,body):
     (dist/name).write_text(shell(name,title,description,body),encoding='utf-8')
 write('index.html','Flying Q Forge | Field software and sci-fi strategy','Flying Q Forge is Caleb Quisenberry’s home for field software and strategy games, including SiteTrac and Ghost Route.',f'''
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero damascus-hero"><div class="wrap hero-grid">
 <div class="hero-copy"><p class="kicker">Field software and sci-fi strategy</p>
 <h1>Flying Q <span class="accent">Forge</span></h1><p class="tagline">From job sites to game worlds.</p>
 <p class="lead"><strong>SiteTrac</strong> keeps travel bookings, receipts, and costs together by job. Compare expenses against a card statement and export a report when the work is done.</p>
 <p class="lead"><strong>Ghost Route</strong> is a strategy game about a district cut off after a storm. Bridge floating islands, claim compute nodes for bandwidth, and defend the links that bring it back online.</p>
 <div class="actions"><a class="btn" href="#apps">Explore the apps</a><a class="btn secondary" href="#closed-beta">Join Closed Beta</a></div></div>
-<figure class="hero-art"><img src="assets/mark.svg" width="1512" height="551" alt="Winged Q cattle mark with a rounded tail"></figure>
+<figure class="hero-art"><img src="assets/damascus-anvil.webp" width="1046" height="870" fetchpriority="high" alt="The winged Q maker’s mark stamped into a Damascus steel bolster resting on an anvil"></figure>
 </div></section>
 <section class="section wrap" id="apps" aria-labelledby="current"><div class="section-head"><div><p class="kicker">On the workbench</p><h2 id="current">Current projects.</h2></div><p class="lead">I’m Caleb Quisenberry. I lead telecom infrastructure projects and build software on the side. SiteTrac grew out of my field work, and Ghost Route draws on what I’ve learned about keeping networks running.</p></div>
 <div class="project-grid">{card('SiteTrac')}{card('Ghost Route')}</div></section>
@@ -94,5 +94,5 @@ write('ghost-route.html','Ghost Route | Flying Q Forge','Play the 3D Ghost Route
 write('about.html','About | Flying Q Forge','About Caleb Quisenberry and the independent projects behind Flying Q Forge.',heading('About Flying Q Forge','The work behind it.','I’m Caleb Quisenberry. I lead telecom infrastructure projects and build software for problems I’ve run into in the field.')+f'''
 <section class="section wrap"><div class="split">
 <article class="panel"><p class="kicker">The projects</p><h2 class="subhead">Work that starts in the field.</h2><p class="body-copy">I’ve led fixed-wireless site turn-ups and worked on fiber and central-office builds. These days I coordinate crews, equipment, and schedules through installation and handoff.</p><p class="body-copy">I started SiteTrac because closing out a field job meant pulling bookings, receipts, and credits together from different places. Ghost Route takes another familiar problem into a fictional setting: what do you do when a community is down to one working link?</p><div class="actions"><a class="btn" href="index.html#apps">Explore the apps</a></div></article>
-<article class="panel dark"><p class="kicker">The identity</p><h2 class="subhead">The mark behind Flying Q Forge.</h2><p class="body-copy">Flying Q Forge keeps the winged Q, inspired by a Western cattle brand. The wings and rounded tail stay as they were; the new name ties the projects together.</p></article>
+<article class="panel dark"><p class="kicker">The identity</p><h2 class="subhead">The mark behind Flying Q Forge.</h2><p class="body-copy">The winged Q started as a Western cattle brand. The Damascus Edition keeps that same shape, now shown as a maker’s stamp in pattern-welded steel.</p></article>
 </div></section><section class="section accent-section"><div class="wrap"><div class="feature"><div><p class="kicker">More background</p><h2 class="subhead">Telecom and field projects.</h2><p>The existing portfolio holds my professional work, academic projects and contact information.</p></div><div class="actions portfolio-links">{external(portfolio+'projects.html','Field work','btn secondary')}{external(portfolio+'academic.html','Academic portfolio','btn secondary')}{external(portfolio+'contact.html','Contact','btn secondary')}</div></div></div></section>''')

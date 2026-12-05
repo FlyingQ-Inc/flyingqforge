@@ -132,3 +132,42 @@ details > p{margin:.65rem 0 .15rem;color:var(--muted)}
 .hero h1{margin-bottom:.65rem}
 .hero .tagline{color:#efc39e;font:700 clamp(1.3rem,2.6vw,2.15rem)/1.15 var(--display);margin:0 0 1.18rem}
 .portfolio-links{max-width:22rem}
+
+/* Damascus Edition: campaign artwork on Home, with a shared steel-and-oxide palette. */
+:root{
+  --ink:#181511;--saddle:#89492f;--copper:#a9643d;--canvas:#e8dfcc;
+  --surface:#f8f1e4;--raised:#ded1bc;--muted:#564b3f;--line:#a79075;
+  --line-soft:#cfc0a8;--focus:#89492f
+}
+.mast,.foot{background:#201b17;border-color:#6e513d;color:#f5e9d3}
+.page-head{background:radial-gradient(ellipse at 83% 50%,#3b3027,transparent 57%),#1b1815}
+.damascus-hero{background:#181511;border-bottom:2px solid #a9643d}
+.damascus-hero::before{display:none}
+.damascus-hero .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.2rem,3vw,3rem)}
+.damascus-hero h1{
+  font:850 clamp(2.75rem,5.3vw,5.6rem)/.96 var(--font);
+  letter-spacing:-.055em;text-transform:uppercase;color:#f5e9d3
+}
+.damascus-hero h1 .accent{color:inherit;font-size:1.15em}
+.damascus-hero .kicker{color:#e8ac85}
+.damascus-hero .tagline{color:#e2d7c4;font:700 clamp(1.12rem,2vw,1.54rem)/1.32 var(--font)}
+.damascus-hero .lead{color:#ddcfb9}
+.damascus-hero .hero-art{
+  display:block;overflow:hidden;background:#2c2520;aspect-ratio:auto;
+  border:1px solid #634a38;border-radius:.3rem;box-shadow:0 1.2rem 2.5rem #08060460
+}
+.damascus-hero .hero-art::before{display:none}
+.damascus-hero .hero-art img{width:100%;height:auto;filter:none}
+@media(max-width:46rem){
+  .damascus-hero .hero-grid{grid-template-columns:1fr}
+  .damascus-hero h1{font-size:clamp(2.65rem,10.5vw,4.45rem)}
+  .damascus-hero .hero-art{width:100%;max-width:32rem;margin-inline:0}
+  .damascus-hero .hero-art img{aspect-ratio:1.35;object-fit:cover;object-position:54% 49%}
+}
+/* Keep the five-link navigation inside the viewport on small tablets. */
+@media(min-width:46.01rem) and (max-width:54rem){
+  .mast .wrap{gap:.55rem}
+  .mast .brand{font-size:1.12rem;gap:.45rem}
+  .mast .brand img{width:2.6rem}
+  .nav a{padding-inline:.44rem;font-size:.84rem}
+}
