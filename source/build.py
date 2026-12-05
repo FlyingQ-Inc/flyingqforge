@@ -32,10 +32,10 @@ def card(which):
     s=(which=='SiteTrac')
     ident='sitetrac' if s else 'ghost-route'
     pic='field.svg' if s else 'ghost-route.webp'
-    imgalt='Illustration of a field-work checklist with connected route points' if s else 'Isometric Ghost Route prototype showing floating platforms over dark mist'
-    caption='Field workflow illustration' if s else 'In-game view from the isometric playtest'
+    imgalt='Illustration of a field-work checklist with connected route points' if s else '3D isometric Ghost Route battlefield with illuminated floating platforms and neon data links'
+    caption='Field workflow illustration' if s else 'Live 3D browser & Android build (v0.3.2)'
     category='Field software' if s else 'Sci-fi strategy'
-    copy=('SiteTrac is an Android app for field crews and project leads. Track trip bookings, receipts, and costs by job, then export an expense report with the records to back it up.' if s else 'Ghost Route is a real-time strategy game played in your browser. Bridge floating islands, claim compute nodes for bandwidth, and defend the links that keep your network running.')
+    copy=('SiteTrac is an Android app for field crews and project leads. Track trip bookings, receipts, and costs by job, then export an expense report with the records to back it up.' if s else 'Ghost Route is a 3D real-time strategy game you can play right in your browser or on Android. Bridge floating islands, claim compute nodes for bandwidth, and defend the links that keep your network running.')
     more=f'<a class="btn secondary" href="{ident}.html">About {which}</a>'
     return f'''<article class="project-card" id="{ident}">
 <figure><img alt="{imgalt}" src="assets/{pic}" width="840" height="450" loading="lazy"><figcaption>{caption}</figcaption></figure>
@@ -59,7 +59,7 @@ write('index.html','Flying Q Forge | Field software and sci-fi strategy','Flying
 <div class="split">
 <article class="panel"><p class="chip">Android · Closed Beta</p><h3 class="subhead">SiteTrac</h3><p class="body-copy">Test field job tracking, receipt capture, card statement matching, and expense report exports on Android.</p>
 <div class="actions">{external(sitetrac_beta_web,'Join SiteTrac Beta (Web)','btn')}{external(sitetrac_beta_play,'Open on Google Play','btn secondary')}</div></article>
-<article class="panel"><p class="chip">Android · Closed Beta</p><h3 class="subhead">Ghost Route</h3><p class="body-copy">Test the 3D isometric Android build with campaign missions, touch bridge placement, and live 1v1 PvP.</p>
+<article class="panel"><p class="chip">Android · Closed Beta</p><h3 class="subhead">Ghost Route</h3><p class="body-copy">Test the latest 3D Android build (v0.3.2) with 10 campaign missions, switchable Top 3D &amp; Behind-Base POV views, floating touch combat controls, and live 1v1 PvP.</p>
 <div class="actions">{external(ghost_beta_web,'Join Ghost Route Beta (Web)','btn')}{external(ghost_beta_play,'Open on Google Play','btn secondary')}</div></article>
 </div></div></section>
 ''')
@@ -79,11 +79,11 @@ write('sitetrac.html','SiteTrac | Flying Q Forge','An Android app for tracking f
 <li><strong>Set up a job</strong>Group travel bookings, notes, receipts, and expenses by site name or job code.</li>
 <li><strong>Check what you actually paid</strong>Track booking changes and credits, then compare recorded expenses against a card statement CSV.</li>
 <li><strong>Send in the report</strong>Export an Excel expense report or a PDF packet with receipts attached.</li></ul></article></div></section>''')
-write('ghost-route.html','Ghost Route | Flying Q Forge','Play the current Ghost Route browser build, a real-time strategy game about building and defending a network.',heading('Sci-fi strategy','Ghost Route.','Build bridges across floating islands, claim compute nodes for bandwidth, and keep your routes alive under fog of war.',app_actions(ghost,'Play current browser build',ghost_beta_web))+f'''
+write('ghost-route.html','Ghost Route | Flying Q Forge','Play the 3D Ghost Route browser build, a real-time strategy game about building and defending a network.',heading('Sci-fi strategy','Ghost Route.','Build bridges across floating islands, claim compute nodes for bandwidth, and keep your routes alive under fog of war.',app_actions(ghost,'Play in browser (3D)',ghost_beta_web))+f'''
 <section class="section wrap" aria-labelledby="uplink"><div class="split">
 <article class="panel"><p class="kicker">The Last Uplink</p><h2 class="subhead" id="uplink">One wireless link left.</h2><p class="body-copy">A storm cuts the district’s fiber. The last wireless link gets diverted to an AI data center, leaving the community cut off. Your job is to build a route back online.</p>
 <ul class="rule-list"><li><strong>Build the route</strong>Rotate bridge pieces to cross gaps and link islands.</li><li><strong>Power the network</strong>Claim compute nodes for bandwidth and protect the routes that keep your defenses online.</li><li><strong>Win the mission</strong>Reach and disable the rival security core before your own connection goes down.</li></ul></article>
-<article class="project-card"><figure><img src="assets/ghost-route.webp" width="840" height="450" loading="lazy" alt="Experimental isometric Ghost Route with floating platforms above mist"><figcaption>Development screenshot from the 3D playtest</figcaption></figure><div class="card-body"><p class="chip">Build status</p><h2 class="subhead">Play the top-down version today.</h2><p>The browser link opens the current public game. The 3D isometric version is a separate build still in development.</p></div></article>
+<article class="project-card"><figure><img src="assets/ghost-route.webp" width="840" height="450" loading="lazy" alt="3D isometric Ghost Route battlefield with illuminated floating platforms and neon data links"><figcaption>In-game view from the 3D v0.3.2 build</figcaption></figure><div class="card-body"><p class="chip">Live · v0.3.2</p><h2 class="subhead">Play the 3D build in your browser today.</h2><p>The browser link runs the full 3D game with 10 campaign missions, 1v1 procedural skirmish, desktop mouse controls, and full-screen phone controls with switchable Top 3D and Behind-Base POV viewpoints.</p></div></article>
 </div></section>''')
 # Keep old Design System bookmarks from landing on a missing page.
 (dist/'design-system.html').write_text("""<!doctype html>
