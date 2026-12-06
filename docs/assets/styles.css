@@ -164,10 +164,11 @@ details > p{margin:.65rem 0 .15rem;color:var(--muted)}
   .damascus-hero .hero-art{width:100%;max-width:32rem;margin-inline:0}
   .damascus-hero .hero-art img{aspect-ratio:1.35;object-fit:cover;object-position:54% 49%}
 }
-/* Keep the five-link navigation inside the viewport on small tablets. */
-@media(min-width:46.01rem) and (max-width:54rem){
-  .mast .wrap{gap:.55rem}
-  .mast .brand{font-size:1.12rem;gap:.45rem}
-  .mast .brand img{width:2.6rem}
-  .nav a{padding-inline:.44rem;font-size:.84rem}
+/* Keep the six-link navigation inside the viewport on small tablets. */
+@media(min-width:46.01rem) and (max-width:62rem){
+  .mast .wrap{gap:.5rem}
+  .mast .brand{font-size:1.05rem;gap:.4rem}
+  .mast .brand img{width:2.4rem}
+  .nav{gap:.12rem}
+  .nav a{padding-inline:.42rem;font-size:.82rem}
 }
