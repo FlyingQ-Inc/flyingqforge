@@ -13,24 +13,21 @@ sitetrac_beta_play='https://play.google.com/store/apps/details?id=com.flyingq.si
 ghost_beta_web='https://play.google.com/apps/testing/com.flyingq.ghostroute'
 ghost_beta_play='https://play.google.com/store/apps/details?id=com.flyingq.ghostroute'
 tabs=[
-    ('index.html','Home'),
-    ('sitetrac.html','SiteTrac'),
-    ('m211-labels.html','M211 Labels'),
-    ('ghost-route.html','Ghost Route'),
-    ('line-one.html','Line One'),
+    ('index.html#apps','Apps'),
+    ('index.html#games','Games'),
     ('about.html','About'),
 ]
 def external(url,label,klass=''):
     return f'<a class="{klass}" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{escape(label)} (opens in a new tab)">{label}</a>'
 def brand():
-    return '<a class="brand" href="index.html" aria-label="Flying Q Forge home"><img src="assets/mark.svg" alt="" width="52" height="19" aria-hidden="true"><span>Flying Q Forge</span></a>'
+    return '<a class="brand" href="index.html" aria-label="Flying Q Forge home"><span>Flying Q Forge</span></a>'
 def shell(active,title,description,body):
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if url==active else '')+f'>{label}</a>' for url,label in tabs)
     return f'''<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{escape(description)}"><meta name="theme-color" content="#261c19">
-<title>{escape(title)}</title><link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+<meta name="description" content="{escape(description)}"><meta name="theme-color" content="#0b171b">
+<title>{escape(title)}</title><link rel="icon" href="assets/forge-icon.png" type="image/png">
 <link rel="stylesheet" href="assets/styles.css"><meta property="og:site_name" content="Flying Q Forge"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="mast"><div class="wrap">{brand()}<nav class="nav" aria-label="Main navigation">{nav}</nav></div></header>
@@ -101,16 +98,17 @@ def card(which):
 def write(name,title,description,body):
     (dist/name).write_text(shell(name,title,description,body),encoding='utf-8')
 write('index.html','Flying Q Forge | Field software and strategy games','Flying Q Forge is Caleb Quisenberry’s home for field software and strategy games, including SiteTrac, Brady M211 Labels, Ghost Route, and Line One.',f'''
-<section class="hero damascus-hero"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="kicker">Field software and strategy games</p>
-<h1>Flying Q <span class="accent">Forge</span></h1><p class="tagline">From job sites to game worlds.</p>
-<p class="lead"><strong>Field tools:</strong> <strong>SiteTrac</strong> tracks job travel, receipts, and closeout expenses on Android, and <strong>Brady M211 Labels</strong> brings Excel-driven Bluetooth cable labeling to Linux and Windows desktops.</p>
-<p class="lead"><strong>Strategy games:</strong> <strong>Ghost Route</strong> is a 3D network-defense RTS, and <strong>Line One</strong> puts you in a 2042 election-day war room where your own sensible orders collide live on air.</p>
-<div class="actions"><a class="btn" href="#apps">Explore the projects</a><a class="btn secondary" href="#closed-beta">Join Closed Beta</a></div></div>
-<figure class="hero-art"><img src="assets/damascus-anvil.webp" width="1046" height="870" fetchpriority="high" alt="The winged Q maker’s mark stamped into a Damascus steel bolster resting on an anvil"></figure>
-</div></section>
-<section class="section wrap" id="apps" aria-labelledby="current"><div class="section-head"><div><p class="kicker">On the workbench</p><h2 id="current">Current projects.</h2></div><p class="lead">I’m Caleb Quisenberry. I lead telecom infrastructure projects and build software on the side. SiteTrac and Brady M211 Labels grew straight out of field turn-ups and rack builds; Ghost Route and Line One turn real-world network and operational headaches into strategy games.</p></div>
-<div class="project-grid">{card('SiteTrac')}{card('Brady M211 Labels')}{card('Ghost Route')}{card('Line One')}</div></section>
+<section class="studio-hero">
+<img class="studio-dragon" src="assets/storm-dragon.webp" alt="A teal dragon crouches across the base of a weathered stone Q" width="1750" height="1025" fetchpriority="high">
+<div class="studio-copy"><p class="studio-eyebrow">Independent studio &nbsp;/&nbsp; Arizona</p>
+<h1>Flying Q<br>Forge</h1><p>Field tools and strategy games<br>by Caleb Quisenberry.</p>
+<a class="studio-button" href="#work">Explore the work</a></div></section>
+<section class="studio-strip" id="work" aria-label="Featured work and contact">
+<a href="mailto:q@flyingqforge.com"><img src="assets/maker-card.webp" alt="Email Caleb Quisenberry at q@flyingqforge.com" width="1100" height="644"></a>
+<a href="sitetrac.html"><img src="assets/sitetrac-campaign.webp" alt="SiteTrac. From jobsite receipts to one expense report." width="537" height="290"></a>
+<a href="ghost-route.html"><img src="assets/ghost-route-campaign.webp" alt="Ghost Route. Build a bridge. Hold the route." width="541" height="290"></a></section>
+<section class="section wrap catalog" id="apps"><h2>Apps</h2><div class="project-grid">{card('SiteTrac')}{card('Brady M211 Labels')}</div></section>
+<section class="section wrap catalog" id="games"><h2>Games</h2><div class="project-grid">{card('Ghost Route')}{card('Line One')}</div></section>
 <section class="section accent-section" id="closed-beta" aria-labelledby="closed-beta-title"><div class="wrap">
 <div class="section-head"><div><p class="kicker">Google Play testing</p><h2 id="closed-beta-title">Closed Beta.</h2></div><p class="lead">SiteTrac and Ghost Route are in invite-only Android closed testing on Google Play. Sign in with your invited Google account to opt in on the web, then install or update on Android. Need an invite? Email <a href="mailto:q@flyingqforge.com">q@flyingqforge.com</a> with your Google Play email.</p></div>
 <div class="split">
@@ -182,5 +180,5 @@ write('line-one.html','Line One | Flying Q Forge','Line One is a 2042 near-futur
 write('about.html','About | Flying Q Forge','About Caleb Quisenberry and the independent projects behind Flying Q Forge.',heading('About Flying Q Forge','The work behind it.','I’m Caleb Quisenberry. I lead telecom infrastructure projects and build software for problems I’ve run into in the field.')+f'''
 <section class="section wrap"><div class="split">
 <article class="panel"><p class="kicker">The projects</p><h2 class="subhead">Work that starts in the field.</h2><p class="body-copy">I’ve led fixed-wireless site turn-ups and worked on fiber and central-office builds. These days I coordinate crews, equipment, and schedules through installation and handoff.</p><p class="body-copy">I started SiteTrac because closing out a field job meant pulling bookings, receipts, and credits together from different places, and built Brady M211 Labels so rack and cable cutsheets could go straight from Excel to a Bluetooth labeler on a laptop. Ghost Route and Line One take familiar network and operational bottlenecks into strategy games.</p><div class="actions"><a class="btn" href="index.html#apps">Explore the projects</a></div></article>
-<article class="panel dark"><p class="kicker">The identity</p><h2 class="subhead">The mark behind Flying Q Forge.</h2><p class="body-copy">The winged Q started as a Western cattle brand. The Damascus Edition keeps that same shape, now shown as a maker’s stamp in pattern-welded steel.</p></article>
+<article class="panel dark"><p class="kicker">The identity</p><h2 class="subhead">The mark behind Flying Q Forge.</h2><p class="body-copy">A dragon crouches across the lower arc of the Q. The homepage shows it in storm light and the maker’s card renders it in gunmetal against the grain of Damascus steel.</p></article>
 </div></section><section class="section accent-section"><div class="wrap"><div class="feature"><div><p class="kicker">More background</p><h2 class="subhead">Telecom and field projects.</h2><p>The existing portfolio holds my professional work, academic projects and contact information.</p></div><div class="actions portfolio-links">{external(portfolio+'projects.html','Field work','btn secondary')}{external(portfolio+'academic.html','Academic portfolio','btn secondary')}{external(portfolio+'contact.html','Contact','btn secondary')}</div></div></div></section>''')
