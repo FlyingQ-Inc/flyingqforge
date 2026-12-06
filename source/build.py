@@ -5,6 +5,7 @@ dist=root/'docs'
 portfolio='https://flyingq-inc.github.io/SIP_Project/'
 site_trac='https://flyingq-inc.github.io/SiteTrac/'
 m211_app='apps/m211-labels/'
+m211_repo='https://github.com/FlyingQ-Inc/m211-labels'
 ghost=portfolio+'skythread/index.html'
 line_one_repo='https://github.com/FlyingQ-Inc/line-one'
 sitetrac_beta_web='https://play.google.com/apps/testing/com.flyingq.sitetrac.app'
@@ -125,13 +126,14 @@ write('index.html','Flying Q Forge | Field software and strategy games','Flying 
 <meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./#apps">
 <title>Apps have moved | Flying Q Forge</title><link rel="stylesheet" href="assets/styles.css"></head>
 <body><main class="wrap section"><h1>Find the apps on Home.</h1><a class="btn" href="./#apps">Go to the apps</a></main></body></html>""",encoding='utf-8')
-def app_actions(url, primary, beta_url='', is_external=True):
+def app_actions(url, primary, beta_url='', is_external=True, secondary_url='', secondary_label=''):
     if url:
         first = external(url,primary,"btn") if is_external else f'<a class="btn" href="{url}">{primary}</a>'
     else:
         first = ''
+    second = external(secondary_url, secondary_label, 'btn secondary') if secondary_url else ''
     beta = external(beta_url, 'Join Android Closed Beta', 'btn secondary') if beta_url else ''
-    return f'<div class="actions">{first}{beta}<a class="btn secondary" href="index.html#apps">All projects</a></div>'
+    return f'<div class="actions">{first}{second}{beta}<a class="btn secondary" href="index.html#apps">All projects</a></div>'
 write('sitetrac.html','SiteTrac | Flying Q Forge','An Android app for tracking field project travel, receipts, and job expenses.',heading('Field software','SiteTrac.','Track travel, receipts, and expenses by job, from the first booking to the final expense report.',app_actions(site_trac,'Open SiteTrac',sitetrac_beta_web))+f'''
 <section class="section wrap" aria-labelledby="workflow"><div class="split">
 <article class="panel"><p class="kicker">Why I built it</p><h2 class="subhead" id="workflow">Close out a job without hunting for receipts.</h2><p class="body-copy">On field projects, the itinerary changes, credits roll in later, and receipts end up in different places. I built SiteTrac to keep those records with the site or job they belong to.</p></article>
@@ -139,7 +141,7 @@ write('sitetrac.html','SiteTrac | Flying Q Forge','An Android app for tracking f
 <li><strong>Set up a job</strong>Group travel bookings, notes, receipts, and expenses by site name or job code.</li>
 <li><strong>Check what you actually paid</strong>Track booking changes and credits, then compare recorded expenses against a card statement CSV.</li>
 <li><strong>Send in the report</strong>Export an Excel expense report or a PDF packet with receipts attached.</li></ul></article></div></section>''')
-write('m211-labels.html','Brady M211 Labels | Flying Q Forge','Zero-install browser and desktop Bluetooth label studio for the Brady M211 with direct Excel import, cable-end reversal, selective batch printing, and tape-saving controls.',heading('Field software · Web Bluetooth App','Brady M211 Labels.','Design and print telecom, wire-wrap, flag, patch-panel, and terminal-block labels straight to a Brady M211 from Chrome or Edge—no phone or install required.',app_actions(m211_app,'Launch Web App in Browser','',is_external=False))+f'''
+write('m211-labels.html','Brady M211 Labels | Flying Q Forge','Zero-install browser and desktop Bluetooth label studio for the Brady M211 with direct Excel import, cable-end reversal, selective batch printing, and tape-saving controls.',heading('Field software · Web Bluetooth App','Brady M211 Labels.','Design and print telecom, wire-wrap, flag, patch-panel, and terminal-block labels straight to a Brady M211 from Chrome or Edge—no phone or install required.',app_actions(m211_app,'Launch Web App in Browser','',is_external=False,secondary_url=m211_repo,secondary_label='View on GitHub'))+f'''
 <section class="section wrap" aria-labelledby="m211-story"><div class="split">
 <article class="panel"><p class="kicker">Why I built it</p><h2 class="subhead" id="m211-story">Desktop speed for a mobile-only labeler.</h2><p class="body-copy">The Brady M211 is a great pocket printer for central offices and racks, but Brady only ships a phone app for it. When you are staring at an 80-cable Excel cutsheet on a laptop and need to print both ends of a circuit—or reprint just 8 damaged labels—typing on a phone slows everything down.</p>
 <p class="body-copy">Built on Brady’s official Web Bluetooth SDK (<code>@bradycorporation/brady-web-sdk</code>, with analytics disabled), Brady M211 Labels runs right in your browser over HTTPS—or as a local desktop studio on Linux and Windows—with client-side <code>.xlsx</code> workbook parsing and hardware-calibrated output.</p>
