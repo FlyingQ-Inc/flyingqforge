@@ -62,10 +62,10 @@ PROJECTS={
     'Ghost Route':dict(
         ident='ghost-route',
         pic='ghost-route.webp',
-        imgalt='3D isometric Ghost Route battlefield with illuminated floating platforms and neon data links',
-        caption='Live 3D browser & Android build (v0.3.3)',
+        imgalt='Ghost Route 3D battlefield showing the phone-style floating combat controls, illuminated islands, and neon data links',
+        caption='Phone & browser 3D build (v0.3.3 · Landscape & Portrait)',
         category='Sci-fi strategy',
-        copy='Ghost Route is a 3D real-time strategy game you can play right in your browser or on Android. Bridge floating islands, claim compute nodes for bandwidth, and defend the links that keep your network running.',
+        copy='Ghost Route is a 3D real-time strategy game with the same phone interface in your browser and on Android. Bridge floating islands, claim compute nodes for bandwidth, and choose Landscape Overhead or Portrait POV anytime.',
         primary_url=ghost,
         primary_label='Play Ghost Route',
         primary_external=True,
@@ -156,11 +156,11 @@ write('m211-labels.html','Brady M211 Labels | Flying Q Forge','Zero-install brow
 <li><strong>Low-tape protection</strong>Estimates remaining labels using the M211’s actual <code>0.87"</code> continuous feed allowance and pauses before running dry.</li>
 <li><strong>Stop Print &amp; clean resume</strong>Press <code>Esc</code> or Stop Print mid-batch; already-printed labels uncheck automatically so you can swap cartridges and finish the rest.</li></ul></article>
 </div></div></section>''')
-write('ghost-route.html','Ghost Route | Flying Q Forge','Play the 3D Ghost Route browser build, a real-time strategy game about building and defending a network.',heading('Sci-fi strategy','Ghost Route.','Build bridges across floating islands, claim compute nodes for bandwidth, and keep your routes alive under fog of war.',app_actions(ghost,'Play in browser (3D)',ghost_beta_web))+f'''
+write('ghost-route.html','Ghost Route | Flying Q Forge','Play the 3D Ghost Route browser build with the same floating phone interface and selectable Landscape or Portrait modes.',heading('Sci-fi strategy','Ghost Route.','Build bridges across floating islands, claim compute nodes for bandwidth, and keep your routes alive under fog of war.',app_actions(ghost,'Play in browser (3D)',ghost_beta_web))+f'''
 <section class="section wrap" aria-labelledby="uplink"><div class="split">
 <article class="panel"><p class="kicker">The Last Uplink</p><h2 class="subhead" id="uplink">One wireless link left.</h2><p class="body-copy">A storm cuts the district’s fiber. The last wireless link gets diverted to an AI data center, leaving the community cut off. Your job is to build a route back online.</p>
-<ul class="rule-list"><li><strong>Build the route</strong>Rotate bridge pieces to cross gaps and link islands.</li><li><strong>Power the network</strong>Claim compute nodes for bandwidth and protect the routes that keep your defenses online.</li><li><strong>Win the mission</strong>Reach and disable the rival security core before your own connection goes down.</li></ul></article>
-<article class="project-card"><figure><img src="assets/ghost-route.webp" width="840" height="450" loading="lazy" alt="3D isometric Ghost Route battlefield with illuminated floating platforms and neon data links"><figcaption>In-game view from the 3D build (v0.3.3)</figcaption></figure><div class="card-body"><p class="chip">Live · v0.3.3</p><h2 class="subhead">Play the 3D build in your browser today.</h2><p>The browser link runs the full 3D game with 10 campaign missions, 1v1 procedural skirmish, desktop mouse controls, and full-screen phone controls with switchable Top 3D and Behind-Base POV viewpoints.</p></div></article>
+<ul class="rule-list"><li><strong>Build the route</strong>Rotate bridge pieces to cross gaps and link islands.</li><li><strong>Power the network</strong>Claim compute nodes for bandwidth and protect the routes that keep your defenses online.</li><li><strong>Choose your view</strong>Switch between Landscape (Near-Overhead 3D) and Portrait (Behind-Base POV) on the briefing screen or mid-match.</li></ul></article>
+<article class="project-card"><figure><img src="assets/ghost-route.webp" width="840" height="450" loading="lazy" alt="Ghost Route 3D battlefield showing the phone-style floating combat controls, illuminated islands, and neon data links"><figcaption>Phone &amp; browser 3D interface (v0.3.3)</figcaption></figure><div class="card-body"><p class="chip">Live · v0.3.3 · Landscape &amp; Portrait</p><h2 class="subhead">Same phone experience right in your browser.</h2><p>The browser build matches the Android phone layout with 10 campaign missions, 1v1 procedural skirmish, floating combat controls, and instant switching between Landscape Overhead 3D and Portrait Behind-Base POV.</p><div class="actions">{external(ghost+'?orientation=landscape','Play Landscape','btn')}{external(ghost+'?orientation=portrait','Play Portrait','btn secondary')}</div></div></article>
 </div></section>''')
 write('line-one.html','Line One | Flying Q Forge','Line One is a 2042 near-future political campaign-manager strategy game across five counties and ten hours of Election Day.',heading('Political strategy · 2042','Line One.','Run a 2042 election-day war room across five counties and ten hours where cash, political capital, locked-in programmatic ads, an independent press, and a hidden audit clock turn two sensible orders into a live TV collision.',app_actions(line_one_repo,'View repository on GitHub'))+f'''
 <section class="section wrap" aria-labelledby="lineone-premise"><div class="split">
