@@ -4,8 +4,8 @@ root=Path(__file__).resolve().parents[1]
 dist=root/'docs'
 portfolio='https://flyingq-inc.github.io/SIP_Project/'
 site_trac='https://flyingq-inc.github.io/SiteTrac/'
-m211_app='apps/m211-labels/'
-m211_repo='https://github.com/FlyingQ-Inc/m211-labels'
+printutilbrady_app='apps/printutilbrady/'
+printutilbrady_repo='https://github.com/FlyingQ-Inc/PrintUtilBrady'
 ghost=portfolio+'skythread/index.html'
 line_one_repo='https://github.com/FlyingQ-Inc/line-one'
 sitetrac_beta_web='https://play.google.com/apps/testing/com.flyingq.sitetrac.app'
@@ -47,15 +47,15 @@ PROJECTS={
         primary_label='Open SiteTrac',
         primary_external=True,
     ),
-    'Brady M211 Labels':dict(
-        ident='m211-labels',
-        pic='m211-labels.webp',
-        imgalt='Brady M211 Labels studio showing a 203 dpi label preview, cartridge offset calibration, and batch print controls',
+    'PrintUtilBrady':dict(
+        ident='printutilbrady',
+        pic='printutilbrady.webp',
+        imgalt='PrintUtilBrady studio showing a 203 dpi label preview, cartridge swap protection, and batch print controls',
         caption='Zero-install Web Bluetooth label studio (Chrome & Edge)',
         category='Field software · Web App',
-        copy='A browser-based Bluetooth label studio for the Brady M211. Import Excel cutsheets directly, print reversed A/B cable-end pairs for single runs or full batches, selectively reprint any subset of labels, and print straight from Chrome or Edge with zero install.',
-        primary_url=m211_app,
-        primary_label='Launch M211 Labels',
+        copy='A browser and desktop Bluetooth label studio for the Brady M211. Open Brady Express Labels .BWS files from OneDrive, import Excel cutsheets, design barcodes, wire wraps, breaker panels, and safety labels, and print straight from Chrome or Edge with zero install.',
+        primary_url=printutilbrady_app,
+        primary_label='Launch PrintUtilBrady',
         primary_external=False,
         show_about=True,
     ),
@@ -97,7 +97,7 @@ def card(which):
 <div class="actions">{primary}{more}</div></div></article>'''
 def write(name,title,description,body):
     (dist/name).write_text(shell(name,title,description,body),encoding='utf-8')
-write('index.html','Flying Q Forge | Field software and strategy games','Flying Q Forge is Caleb Quisenberry’s home for field software and strategy games, including SiteTrac, Brady M211 Labels, Ghost Route, and Line One.',f'''
+write('index.html','Flying Q Forge | Field software and strategy games','Flying Q Forge is Caleb Quisenberry’s home for field software and strategy games, including SiteTrac, PrintUtilBrady, Ghost Route, and Line One.',f'''
 <section class="studio-hero">
 <img class="studio-dragon" src="assets/storm-dragon.webp" alt="A teal dragon crouches across the base of a weathered stone Q" width="1750" height="1025" fetchpriority="high">
 <div class="studio-copy"><p class="studio-eyebrow">Independent studio &nbsp;/&nbsp; Arizona</p>
@@ -107,7 +107,7 @@ write('index.html','Flying Q Forge | Field software and strategy games','Flying 
 <a href="mailto:q@flyingqforge.com"><img src="assets/maker-card.webp" alt="Email Caleb Quisenberry at q@flyingqforge.com" width="1100" height="644"></a>
 <a href="sitetrac.html"><img src="assets/sitetrac-campaign.webp" alt="SiteTrac. From jobsite receipts to one expense report." width="537" height="290"></a>
 <a href="ghost-route.html"><img src="assets/ghost-route-campaign.webp" alt="Ghost Route. Build a bridge. Hold the route." width="541" height="290"></a></section>
-<section class="section wrap catalog" id="apps"><h2>Apps</h2><div class="project-grid">{card('SiteTrac')}{card('Brady M211 Labels')}</div></section>
+<section class="section wrap catalog" id="apps"><h2>Apps</h2><div class="project-grid">{card('SiteTrac')}{card('PrintUtilBrady')}</div></section>
 <section class="section wrap catalog" id="games"><h2>Games</h2><div class="project-grid">{card('Ghost Route')}{card('Line One')}</div></section>
 <section class="section accent-section" id="closed-beta" aria-labelledby="closed-beta-title"><div class="wrap">
 <div class="section-head"><div><p class="kicker">Google Play testing</p><h2 id="closed-beta-title">Closed Beta.</h2></div><p class="lead">SiteTrac and Ghost Route are in invite-only Android closed testing on Google Play. Sign in with your invited Google account to opt in on the web, then install or update on Android. Need an invite? Email <a href="mailto:q@flyingqforge.com">q@flyingqforge.com</a> with your Google Play email.</p></div>
@@ -139,23 +139,29 @@ write('sitetrac.html','SiteTrac | Flying Q Forge','An Android app for tracking f
 <li><strong>Set up a job</strong>Group travel bookings, notes, receipts, and expenses by site name or job code.</li>
 <li><strong>Check what you actually paid</strong>Track booking changes and credits, then compare recorded expenses against a card statement CSV.</li>
 <li><strong>Send in the report</strong>Export an Excel expense report or a PDF packet with receipts attached.</li></ul></article></div></section>''')
-write('m211-labels.html','Brady M211 Labels | Flying Q Forge','Zero-install browser and desktop Bluetooth label studio for the Brady M211 with direct Excel import, cable-end reversal, selective batch printing, and tape-saving controls.',heading('Field software · Web Bluetooth App','Brady M211 Labels.','Design and print telecom, wire-wrap, flag, patch-panel, and terminal-block labels straight to a Brady M211 from Chrome or Edge—no phone or install required.',app_actions(m211_app,'Launch Web App in Browser','',is_external=False,secondary_url=m211_repo,secondary_label='View on GitHub'))+f'''
-<section class="section wrap" aria-labelledby="m211-story"><div class="split">
-<article class="panel"><p class="kicker">Why I built it</p><h2 class="subhead" id="m211-story">Desktop speed for a mobile-only labeler.</h2><p class="body-copy">The Brady M211 is a great pocket printer for central offices and racks, but Brady only ships a phone app for it. When you are staring at an 80-cable Excel cutsheet on a laptop and need to print both ends of a circuit—or reprint just 8 damaged labels—typing on a phone slows everything down.</p>
-<p class="body-copy">Built on Brady’s official Web Bluetooth SDK (<code>@bradycorporation/brady-web-sdk</code>, with analytics disabled), Brady M211 Labels runs right in your browser over HTTPS—or as a local desktop studio on Linux and Windows—with client-side <code>.xlsx</code> workbook parsing and hardware-calibrated output.</p>
+write('printutilbrady.html','PrintUtilBrady | Flying Q Forge','Zero-install browser and desktop Bluetooth label studio for the Brady M211 with native .BWS and OneDrive import, barcodes, cartridge-swap protection, and dark earth-tone UI.',heading('Field software · Web Bluetooth App','PrintUtilBrady.','Design and print telecom, wire-wrap, barcode, flag, patch-panel, terminal-block, breaker-box, sleeve, pipe-marker, and safety labels straight to a Brady M211 from Chrome or Edge with no phone or install required.',app_actions(printutilbrady_app,'Launch Web App in Browser','',is_external=False,secondary_url=printutilbrady_repo,secondary_label='View on GitHub'))+f'''
+<section class="section wrap" aria-labelledby="pub-story"><div class="split">
+<article class="panel"><p class="kicker">Why I built it</p><h2 class="subhead" id="pub-story">Desktop speed and full Express Labels parity for a mobile-only labeler.</h2><p class="body-copy">The Brady M211 is a great pocket printer for central offices and racks, but Brady only ships a phone app for it. When you are staring at an 80-cable Excel cutsheet or opening saved .BWS files from OneDrive on a laptop, typing on a phone slows everything down.</p>
+<p class="body-copy">Built on Brady’s official Web Bluetooth SDK (<code>@bradycorporation/brady-web-sdk</code>, with analytics disabled), PrintUtilBrady runs right in your browser over HTTPS or as a local desktop studio on Linux and Windows, with client-side <code>.BWS</code>, <code>.BWT</code>, and <code>.xlsx</code> parsing and hardware-calibrated output.</p>
 <ul class="rule-list">
-<li><strong>Direct Excel &amp; CSV mapping</strong>Open multi-sheet <code>.xlsx</code> files directly in your browser, pick Line 1 and Line 2 columns with live Row 1 previews, and clear or swap columns in one click.</li>
-<li><strong>A/B cable-end reversal (single or batch)</strong>Toggle <em>Print A/B cable ends</em> on a single Text, Wire Wrap, or Cable Flag label to swap the first two lines (or flag faces) automatically, or reverse whole Excel and CSV cutsheets into paired (<code>A→B, B→A</code>) or grouped (all-A then all-B) sets with linked pair selection.</li>
-<li><strong>Selective batch reprinting</strong>Filter 80+ label sites by text, enter print ranges like <code>1-4, 8, 12-15</code>, or open the expandable checklist to reprint just the labels you need.</li></ul></article>
-<article class="project-card"><figure><img src="assets/m211-labels.webp" width="840" height="450" loading="lazy" alt="Brady M211 Labels studio showing a 203 dpi label preview, cartridge offset calibration, and batch print controls"><figcaption>Brady M211 Labels Web Bluetooth studio (203 dpi live preview)</figcaption></figure><div class="card-body"><p class="chip">Live Web App · Windows, macOS &amp; Linux</p><h2 class="subhead">Built and calibrated on real M211 hardware.</h2><p>Includes five label guides (Text, Wire Wrap, Cable Flag, Patch Panel, and Terminal Block), balanced no-wrap line scaling, ink-tight horizontal trimming to cut blank tape waste, hardware-verified <code>M21-750-427</code> self-lam alignment (<code>X = -0.12"</code>), a live tape-remaining gauge with a 4-label low-tape stop guard, Stop Print (<code>Esc</code>), and a Bluetooth connection-lost watchdog.</p><div class="actions"><a class="btn" href="{m211_app}">Open M211 Labels</a></div></div></article>
+<li><strong>Native .BWS &amp; OneDrive workflow</strong>Open Brady Express Labels <code>.BWS</code> and <code>.BWT</code> files directly from your synced OneDrive folder or cloud picker, or save portable <code>.pub.json</code> project files.</li>
+<li><strong>Cartridge-swap protection &amp; overrides</strong>Detects cartridge changes cleanly with an Adapt or Cancel dialog, stores calibration offsets per cartridge SKU, and always lets you override warnings (including pair-at-a-time override on low tape).</li>
+<li><strong>Direct Excel, A/B reversal &amp; selective print</strong>Map Line 1 and Line 2 columns, reverse both ends of cables automatically, filter 80+ label batches, or pick exact ranges like <code>1-4, 8, 12-15</code>.</li></ul></article>
+<article class="project-card"><figure><img src="assets/printutilbrady.webp" width="840" height="450" loading="lazy" alt="PrintUtilBrady studio showing a 203 dpi label preview, cartridge offset calibration, and batch print controls"><figcaption>PrintUtilBrady Web Bluetooth studio (203 dpi live preview)</figcaption></figure><div class="card-body"><p class="chip">Live Web App · Windows, macOS &amp; Linux</p><h2 class="subhead">10 label guides calibrated on real M211 hardware.</h2><p>Includes Text, Wire Wrap, Cable Flag, Barcode / QR (12 symbologies), Patch Panel, Terminal / Punch-Down (DIN, 110, 66, BIX), Breaker Box, Heat-Shrink Sleeve, Pipe Marker, and Safety guides, plus a dark earth-tone UI, prominent center-stage editor, independent label-area zoom, hardware-verified <code>M21-750-427</code> alignment (<code>X = -0.12"</code>), and Stop Print (<code>Esc</code>).</p><div class="actions"><a class="btn" href="{printutilbrady_app}">Open PrintUtilBrady</a></div></div></article>
 </div></section>
-<section class="section accent-section" aria-labelledby="m211-platforms"><div class="wrap"><div class="split">
-<article class="panel"><p class="kicker">Zero-install &amp; cross-platform</p><h2 class="subhead" id="m211-platforms">Open in Chrome or Edge on any laptop.</h2><p class="body-copy"><strong>Windows 10 / 11 &amp; macOS (Zero Install):</strong> Open <a href="{m211_app}">M211 Labels</a> in Google Chrome or Microsoft Edge, turn on Bluetooth, and click <strong>Connect M211</strong>. Web Bluetooth works out of the box on Windows and macOS with no Node.js or drivers required.</p><p class="body-copy"><strong>Linux (Omarchy / Arch / Ubuntu):</strong> Works in Chromium or Chrome with BlueZ Web Bluetooth enabled, or run locally via <code>bin/m211-labels</code> for live Omarchy theme syncing and disk-backed template storage.</p></article>
-<article class="panel"><p class="kicker">Privacy &amp; reliability</p><h2 class="subhead">100% client-side, hardened for field batches.</h2><ul class="rule-list">
-<li><strong>Nothing uploaded</strong>Your <code>.xlsx</code> cutsheets are parsed locally in the browser, saved templates stay in <code>localStorage</code>, and SDK telemetry is turned off.</li>
-<li><strong>Low-tape protection</strong>Estimates remaining labels using the M211’s actual <code>0.87"</code> continuous feed allowance and pauses before running dry.</li>
+<section class="section accent-section" aria-labelledby="pub-platforms"><div class="wrap"><div class="split">
+<article class="panel"><p class="kicker">Zero-install &amp; cross-platform</p><h2 class="subhead" id="pub-platforms">Open in Chrome or Edge on any laptop.</h2><p class="body-copy"><strong>Windows 10 / 11 &amp; macOS (Zero Install):</strong> Open <a href="{printutilbrady_app}">PrintUtilBrady</a> in Google Chrome or Microsoft Edge, turn on Bluetooth, and click <strong>Connect M211</strong>. Web Bluetooth works out of the box on Windows and macOS with no Node.js or drivers required.</p><p class="body-copy"><strong>Linux (Omarchy / Arch / Ubuntu):</strong> Works in Chromium or Chrome with BlueZ Web Bluetooth enabled, or run locally via <code>bin/PrintUtilBrady</code> for disk-backed template storage and optional Omarchy theme syncing.</p></article>
+<article class="panel"><p class="kicker">Privacy &amp; reliability</p><h2 class="subhead">100% client-side, built for real field batches.</h2><ul class="rule-list">
+<li><strong>Nothing uploaded</strong>Your <code>.BWS</code> files and <code>.xlsx</code> cutsheets are parsed locally in the browser, saved templates stay in <code>localStorage</code>, and SDK telemetry is turned off.</li>
+<li><strong>Low-tape protection with pair override</strong>Estimates remaining labels using the M211’s actual <code>0.87"</code> continuous feed allowance and pauses before running dry, with a pair-at-a-time override to finish a roll cleanly.</li>
 <li><strong>Stop Print &amp; clean resume</strong>Press <code>Esc</code> or Stop Print mid-batch; already-printed labels uncheck automatically so you can swap cartridges and finish the rest.</li></ul></article>
 </div></div></section>''')
+# Keep bookmarks to former M211 Labels URL working cleanly.
+(dist/'m211-labels.html').write_text("""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./printutilbrady.html">
+<title>PrintUtilBrady | Flying Q Forge</title><link rel="stylesheet" href="assets/styles.css"></head>
+<body><main class="wrap section"><h1>Brady M211 Labels is now PrintUtilBrady.</h1><a class="btn" href="./printutilbrady.html">Go to PrintUtilBrady</a></main></body></html>""",encoding='utf-8')
 write('ghost-route.html','Ghost Route | Flying Q Forge','Play the 3D Ghost Route browser build with the same floating phone interface and selectable Landscape or Portrait modes.',heading('Sci-fi strategy','Ghost Route.','Build bridges across floating islands, claim compute nodes for bandwidth, and keep your routes alive under fog of war.',app_actions(ghost,'Play in browser (3D)',ghost_beta_web))+f'''
 <section class="section wrap" aria-labelledby="uplink"><div class="split">
 <article class="panel"><p class="kicker">The Last Uplink</p><h2 class="subhead" id="uplink">One wireless link left.</h2><p class="body-copy">A storm cuts the district’s fiber. The last wireless link gets diverted to an AI data center, leaving the community cut off. Your job is to build a route back online.</p>
@@ -179,6 +185,6 @@ write('line-one.html','Line One | Flying Q Forge','Line One is a 2042 near-futur
 <body><main class="wrap section"><h1>Flying Q Forge</h1><a class="btn" href="./">Go to Home</a></main></body></html>""",encoding='utf-8')
 write('about.html','About | Flying Q Forge','About Caleb Quisenberry and the independent projects behind Flying Q Forge.',heading('About Flying Q Forge','The work behind it.','I’m Caleb Quisenberry. I lead telecom infrastructure projects and build software for problems I’ve run into in the field.')+f'''
 <section class="section wrap"><div class="split">
-<article class="panel"><p class="kicker">The projects</p><h2 class="subhead">Work that starts in the field.</h2><p class="body-copy">I’ve led fixed-wireless site turn-ups and worked on fiber and central-office builds. These days I coordinate crews, equipment, and schedules through installation and handoff.</p><p class="body-copy">I started SiteTrac because closing out a field job meant pulling bookings, receipts, and credits together from different places, and built Brady M211 Labels so rack and cable cutsheets could go straight from Excel to a Bluetooth labeler on a laptop. Ghost Route and Line One take familiar network and operational bottlenecks into strategy games.</p><div class="actions"><a class="btn" href="index.html#apps">Explore the projects</a></div></article>
+<article class="panel"><p class="kicker">The projects</p><h2 class="subhead">Work that starts in the field.</h2><p class="body-copy">I’ve led fixed-wireless site turn-ups and worked on fiber and central-office builds. These days I coordinate crews, equipment, and schedules through installation and handoff.</p><p class="body-copy">I started SiteTrac because closing out a field job meant pulling bookings, receipts, and credits together from different places, and built PrintUtilBrady so Brady Express Labels files and Excel cutsheets could go straight to a Bluetooth labeler on a laptop. Ghost Route and Line One take familiar network and operational bottlenecks into strategy games.</p><div class="actions"><a class="btn" href="index.html#apps">Explore the projects</a></div></article>
 <article class="panel dark"><p class="kicker">The identity</p><h2 class="subhead">The mark behind Flying Q Forge.</h2><p class="body-copy">A dragon crouches across the lower arc of the Q. The homepage shows it in storm light and the maker’s card renders it in gunmetal against the grain of Damascus steel.</p></article>
 </div></section><section class="section accent-section"><div class="wrap"><div class="feature"><div><p class="kicker">More background</p><h2 class="subhead">Telecom and field projects.</h2><p>The existing portfolio holds my professional work, academic projects and contact information.</p></div><div class="actions portfolio-links">{external(portfolio+'projects.html','Field work','btn secondary')}{external(portfolio+'academic.html','Academic portfolio','btn secondary')}{external(portfolio+'contact.html','Contact','btn secondary')}</div></div></div></section>''')
