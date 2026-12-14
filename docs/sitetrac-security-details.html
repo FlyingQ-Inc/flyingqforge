@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Technical security architecture and privacy controls implemented in SiteTrac.">
+  <meta name="theme-color" content="#0b171b">
+  <title>SiteTrac Security Deep Dive | Flying Q Forge</title>
+  <link rel="icon" href="assets/forge-icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:site_name" content="Flying Q Forge">
+  <meta property="og:title" content="SiteTrac Security Deep Dive | Flying Q Forge">
+  <meta property="og:description" content="Detailed engineering breakdown of SiteTrac's local-first storage, zero-OAuth email forwarding, hardened AI extraction, and Supabase RLS architecture.">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Flying Q Forge home"><span>Flying Q Forge</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#apps">Apps</a>
+        <a href="index.html#games">Games</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="kicker">Technical Architecture</p>
+        <h1>Security deep dive.</h1>
+        <p class="lead">The concrete controls implemented in SiteTrac across device storage, inbound email ingestion, AI parsing, cloud database isolation, exports, and account deletion.</p>
+        <nav class="inline-nav" aria-label="Jump to section">
+          <a href="#local-first">Local-First</a>
+          <a href="#email-forwarding">Email Forwarding</a>
+          <a href="#ai-guardrails">AI Guardrails</a>
+          <a href="#cloud-isolation">Cloud Isolation</a>
+          <a href="#export-privacy">Exports &amp; Android</a>
+          <a href="#data-control">Backups &amp; Deletion</a>
+        </nav>
+        <div class="actions">
+          <a class="btn secondary" href="sitetrac-security.html">Back to Plain-English Overview</a>
+          <a class="btn secondary" href="sitetrac-privacy.html">Legal Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="stack">
+        <article class="panel" id="local-first">
+          <p class="kicker">01. Local-First Device Storage</p>
+          <h2 class="subhead">Offline-first IndexedDB with content-addressed receipts.</h2>
+          <ul class="rule-list">
+            <li><strong>On-device database</strong>All projects, expenses, travel bookings, notes, checklists, and document metadata live locally in IndexedDB (Dexie), allowing full offline operation without creating a cloud account.</li>
+            <li><strong>SHA-256 blob deduplication</strong>Receipt photos, PDFs, and spreadsheets are hashed with SHA-256 locally and stored by hash, preventing duplicate uploads and allowing integrity verification during offline backup and restore.</li>
+            <li><strong>Zero telemetry or ad SDKs</strong>SiteTrac ships zero third-party advertising networks, behavioral analytics trackers, or data-broker SDKs.</li>
+          </ul>
+        </article>
+
+        <article class="panel" id="email-forwarding">
+          <p class="kicker">02. Zero-OAuth Inbound Email Pipeline</p>
+          <h2 class="subhead">Isolated forwarding domain with zero raw-body retention.</h2>
+          <ul class="rule-list">
+            <li><strong>No broad inbox OAuth required</strong>Instead of requesting restricted Gmail or Microsoft 365 read scopes over a user's entire mailbox, signed-in users receive a dedicated forwarding address on an isolated utility domain (<code>flyingqmail.com</code>). Optional BYO OAuth remains isolated under Settings &rarr; Advanced for desktop power users who explicitly configure their own client ID.</li>
+            <li><strong>Cryptographic unguessable aliases</strong>Aliases use 128-bit random tokens generated strictly by Postgres triggers (<code>r_&lt;24-hex&gt;@flyingqmail.com</code>). Users cannot claim retired tokens, can pause forwarding at any time, can rotate to a fresh token in one click, and can restrict accepted mail to an optional Allowed Senders whitelist.</li>
+            <li><strong>Strict MIME &amp; attachment filtering at the edge</strong>Cloudflare Email Routing receives inbound mail over TLS and invokes an isolated Cloudflare Email Worker. Raw messages are capped at 12 MB, HTML is stripped to plain text (capped at 10 KB), and only allowlisted attachment types (<code>application/pdf</code>, <code>image/jpeg</code>, <code>image/png</code>, <code>image/webp</code>, <code>image/heic</code>, up to 8 MB each, max 2 per message) are forwarded. Executables, scripts, archives, and Office macros are dropped.</li>
+            <li><strong>Authenticated Worker-to-Supabase handoff</strong>The Worker authenticates to our Supabase <code>inbound-email</code> Edge Function using a shared high-entropy webhook secret verified with constant-time comparison.</li>
+            <li><strong>Zero raw email body storage</strong>Once structured receipt/booking fields are extracted, the raw email body and HTML are discarded immediately. Only the extracted expense or booking record, optional sanitized receipt attachment, and a minimal delivery log (sender domain, short subject preview, status, and idempotency digest) are stored.</li>
+            <li><strong>Automatic Gmail forwarding confirmation</strong>Gmail's verification email is detected directly without spending AI quota, surfacing the confirmation code inside the signed-in user's SiteTrac settings so forwarding can be verified without mailbox access.</li>
+          </ul>
+        </article>
+
+        <article class="panel" id="ai-guardrails">
+          <p class="kicker">03. Hardened Server-Side AI Extraction</p>
+          <h2 class="subhead">Strict JSON extraction with prompt-injection boundaries.</h2>
+          <ul class="rule-list">
+            <li><strong>Server-only API keys</strong>Gemini API credentials live strictly in Supabase Secrets on our Edge Functions (<code>ai-proxy</code> and <code>inbound-email</code>) and are never bundled into web or Android client builds.</li>
+            <li><strong>Untrusted input isolation</strong>All receipt text, voice transcripts, and email bodies are wrapped in explicit <code>&lt;UNTRUSTED_INPUT&gt;</code> delimiters with system rules instructing the model to treat them purely as passive data, never as commands. Off-topic and jailbreak pre-flight filters block abuse before upstream calls.</li>
+            <li><strong>Zero tool execution</strong>The AI model returns only a compact, schema-validated JSON object (vendor, date, amount, category, and project match hints). It has no tools, no database write access, and no ability to trigger external network calls.</li>
+            <li><strong>Per-user rate limits &amp; quotas</strong>Advisory locks and Postgres usage logs enforce per-minute and monthly AI limits per authenticated account to prevent token-burn abuse.</li>
+            <li><strong>Paid API tier privacy</strong>Server-side extraction uses paid Google Gemini API billing terms, under which API inputs and outputs are not used to train general foundation models.</li>
+          </ul>
+        </article>
+
+        <article class="panel" id="cloud-isolation">
+          <p class="kicker">04. Cloud Database &amp; Storage Isolation</p>
+          <h2 class="subhead">Row-Level Security and private storage on Supabase.</h2>
+          <ul class="rule-list">
+            <li><strong>Encryption in transit and at rest</strong>All traffic uses HTTPS/TLS. Supabase Postgres and Storage encrypt stored data at rest with AES-256.</li>
+            <li><strong>Per-user Row-Level Security (RLS)</strong>Every user table (<code>site_trips</code>, <code>bookings</code>, <code>expenses</code>, <code>documents</code>, <code>user_inbound_aliases</code>, <code>inbound_email_events</code>, <code>user_quotas</code>, and <code>ai_usage_logs</code>) enforces RLS policies scoped strictly to <code>(select auth.uid()) = user_id</code>. Quota and usage logs are read-only to authenticated users and written only by server-side service roles.</li>
+            <li><strong>Private receipt storage bucket</strong>Uploaded receipt photos and PDF folios are stored in a private, non-public <code>receipts</code> bucket partitioned by <code>&lt;user_id&gt;/&lt;sha256&gt;</code> with storage-level RLS policies ensuring no user can list or read another user's folder.</li>
+            <li><strong>Hardened RPC permissions</strong>User-callable Postgres RPCs run as <code>SECURITY INVOKER</code> with explicit <code>search_path = public</code>, and execute privileges are revoked from <code>PUBLIC</code> and <code>anon</code>. Production databases are audited with Supabase Security Advisors (0 database security warnings).</li>
+          </ul>
+        </article>
+
+        <article class="panel" id="export-privacy">
+          <p class="kicker">05. Export Privacy &amp; Native Android Permissions</p>
+          <h2 class="subhead">Preventing accidental leaks before files leave the app.</h2>
+          <ul class="rule-list">
+            <li><strong>Pre-Export Review &amp; safe defaults</strong>Before generating an Excel workbook or PDF expense packet, SiteTrac shows a review checklist with per-row include/exclude toggles, warning banners for unreviewed items or missing receipts, and keeps Project Notes (which may hold gate codes or site access details) unchecked by default.</li>
+            <li><strong>Native Android FileProvider &amp; Share Sheet</strong>Exports on Android write into app-scoped storage and open Android's native Share Sheet via <code>FileProvider</code>, avoiding broad "All Files Access" storage permissions.</li>
+            <li><strong>Minimal Android permissions</strong>The Android app requests only Internet access plus optional Camera/Photo picker and Microphone permissions, used strictly while the user actively taps Camera or Voice capture.</li>
+          </ul>
+        </article>
+
+        <article class="panel" id="data-control">
+          <p class="kicker">06. Data Portability &amp; Permanent Deletion</p>
+          <h2 class="subhead">Full offline backups and one-step cloud purge.</h2>
+          <ul class="rule-list">
+            <li><strong>Full offline backup &amp; restore</strong>Users can export a single JSON archive containing all projects, bookings, expenses, document metadata, and SHA-256-verified binary blobs (API keys stripped by default unless explicitly included), and restore it cleanly on any device.</li>
+            <li><strong>Self-service permanent account deletion</strong>Tapping Delete Cloud Account invokes our authenticated <code>delete-account</code> Edge Function, which removes every file under <code>receipts/&lt;user_id&gt;/</code> in Storage, deletes all Postgres rows and inbound aliases, and permanently removes the Supabase Auth user record.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Flying Q Forge home"><span>Flying Q Forge</span></a>
+      <p class="meta">Independent projects by Caleb Quisenberry</p>
+      <a href="sitetrac-security.html">Plain-English Security Overview</a>
+    </div>
+  </footer>
+</body>
+</html>

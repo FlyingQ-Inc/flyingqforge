@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Plain-English guide to how SiteTrac protects your receipts, travel bookings, and project data from day one.">
+  <meta name="theme-color" content="#0b171b">
+  <title>SiteTrac Privacy &amp; Security | Flying Q Forge</title>
+  <link rel="icon" href="assets/forge-icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:site_name" content="Flying Q Forge">
+  <meta property="og:title" content="SiteTrac Privacy &amp; Security | Flying Q Forge">
+  <meta property="og:description" content="How SiteTrac is built from a privacy-first and security-first viewpoint, in plain English with links to technical details.">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Flying Q Forge home"><span>Flying Q Forge</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html#apps">Apps</a>
+        <a href="index.html#games">Games</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="kicker">SiteTrac Security &amp; Privacy</p>
+        <h1>Built to protect your data first.</h1>
+        <p class="lead">Receipts, flight itineraries, and job notes contain sensitive personal and company details. This page explains in plain English how SiteTrac keeps your information private, with links to deeper technical explanations whenever you want to look under the hood.</p>
+        <div class="actions">
+          <a class="btn" href="sitetrac-security-details.html">Read the technical deep dive</a>
+          <a class="btn secondary" href="sitetrac.html">Back to SiteTrac</a>
+          <a class="btn secondary" href="sitetrac-privacy.html">Legal Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="short-version">
+      <div class="feature">
+        <div>
+          <p class="kicker">The short version</p>
+          <h2 id="short-version">No ads, no trackers, no inbox passwords, and no lock-in.</h2>
+          <p class="body-copy">SiteTrac works completely offline on your phone or computer. If you turn on optional cloud sync or receipt forwarding, every step is designed to collect as little as possible, isolate your data strictly to your own login, discard raw email text immediately after reading the receipt, and let you export or permanently delete everything in one tap.</p>
+        </div>
+        <div class="actions">
+          <a class="btn small" href="#six-pillars">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section accent-section" id="six-pillars" aria-labelledby="pillars-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Six privacy-first decisions</p>
+            <h2 class="subhead" id="pillars-heading">What we did, and why it matters to you.</h2>
+          </div>
+          <p class="lead">Every card below links straight to the technical breakdown of the exact controls running in production.</p>
+        </div>
+
+        <div class="split">
+          <article class="panel">
+            <p class="chip">1. Local-first storage</p>
+            <h3>Your phone stays in charge.</h3>
+            <p class="body-copy">By default, your projects, costs, notes, and receipt photos live on your own device so the app works without cell service on remote job sites. You never have to create a cloud account unless you want multi-device sync or automated receipt forwarding.</p>
+            <div class="actions">
+              <a class="btn small secondary" href="sitetrac-security-details.html#local-first">Technical details: Local storage &amp; backups</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <p class="chip">2. Zero-OAuth receipt forwarding</p>
+            <h3>Forward only receipts, never your whole inbox.</h3>
+            <p class="body-copy">Most expense apps ask for permission to read your entire Gmail or Outlook inbox. SiteTrac instead gives signed-in users a private, random forwarding address on <code>flyingqmail.com</code>. You forward only the travel and receipt emails you choose (or set a narrow receipt-only filter). Raw email text is thrown away immediately after the receipt details are extracted, and you can pause, restrict senders, or rotate your address in one click.</p>
+            <div class="actions">
+              <a class="btn small secondary" href="sitetrac-security-details.html#email-forwarding">Technical details: Email pipeline &amp; filters</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <p class="chip">3. Guarded AI extraction</p>
+            <h3>AI reads the receipt and cannot do anything else.</h3>
+            <p class="body-copy">When SiteTrac reads a receipt photo, PDF folio, or voice note, it runs through our secured server proxy using a paid-tier API key so your receipts are not used to train general AI models. The AI is strictly boxed into extracting receipt fields (vendor, date, total, category) and has zero access to browse the web, send messages, or run actions outside that schema.</p>
+            <div class="actions">
+              <a class="btn small secondary" href="sitetrac-security-details.html#ai-guardrails">Technical details: AI proxy &amp; prompt guardrails</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <p class="chip">4. Strict account isolation</p>
+            <h3>Every cloud record is locked to your login.</h3>
+            <p class="body-copy">When you sign in to SiteTrac Cloud, your data travels over encrypted HTTPS and is encrypted at rest. At the database and file-storage layers, per-user access locks enforce that only your authenticated session can read or write your projects and receipt files. No public bucket links are ever created for your receipts.</p>
+            <div class="actions">
+              <a class="btn small secondary" href="sitetrac-security-details.html#cloud-isolation">Technical details: Database RLS &amp; private vault</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <p class="chip">5. Safe sharing &amp; exports</p>
+            <h3>Review before you send, and keep site notes private.</h3>
+            <p class="body-copy">Field project notes often hold gate codes, site contacts, or access instructions that do not belong on an accounting spreadsheet. SiteTrac's Pre-Export Review lets you inspect, edit, and include or exclude every line item before generating Excel or PDF reports, and keeps Project Notes excluded by default unless you explicitly turn them on.</p>
+            <div class="actions">
+              <a class="btn small secondary" href="sitetrac-security-details.html#export-privacy">Technical details: Export safety &amp; Android permissions</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <p class="chip">6. Full control &amp; clean exit</p>
+            <h3>Back up everything or delete it permanently.</h3>
+            <p class="body-copy">Your data is never held hostage. You can download a complete offline backup of every project, cost, and receipt file at any time, or permanently wipe your SiteTrac Cloud account, database records, forwarding alias, and stored receipt files directly from Settings in one step.</p>
+            <div class="actions">
+              <a class="btn small secondary" href="sitetrac-security-details.html#data-control">Technical details: Backup format &amp; account deletion</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="best-practices">
+      <div class="split">
+        <article class="panel">
+          <p class="kicker">Practical guidance for work accounts</p>
+          <h2 class="subhead" id="best-practices">Good habits on company email.</h2>
+          <ul class="rule-list">
+            <li><strong>Forward only receipts and travel bookings</strong>Never set up a rule that forwards your whole corporate inbox. Use our premade receipt-only filter so confidential company documents, customer drawings, or SOWs never leave your work mail.</li>
+            <li><strong>Keep your forwarding address private</strong>Treat your personal <code>@flyingqmail.com</code> address like a private mailbox key. If it ever gets shared by mistake, tap Rotate Address in Settings to invalidate the old one immediately.</li>
+            <li><strong>Use Allowed Senders for extra lock-down</strong>You can restrict your forwarding address in Settings so it only accepts emails forwarded from your own verified email address or trusted domains.</li>
+          </ul>
+        </article>
+
+        <article class="panel dark">
+          <p class="kicker">Want to check every control?</p>
+          <h2 class="subhead">Questions or IT review?</h2>
+          <p class="body-copy">If your employer's IT or security team wants to review how SiteTrac handles data before you use it on work travel, share our technical deep dive or reach out directly.</p>
+          <div class="actions">
+            <a class="btn" href="sitetrac-security-details.html">Open Technical Deep Dive</a>
+            <a class="btn secondary" href="mailto:q@flyingqforge.com">Email q@flyingqforge.com</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Flying Q Forge home"><span>Flying Q Forge</span></a>
+      <p class="meta">Independent projects by Caleb Quisenberry</p>
+      <a href="sitetrac-privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>
